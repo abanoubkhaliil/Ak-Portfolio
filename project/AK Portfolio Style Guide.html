@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AK — Portfolio Style Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #f0eee9; }
+  em { font-style: italic; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="direction-a-editorial.jsx"></script>
+<script type="text/babel" src="direction-b-technical.jsx"></script>
+<script type="text/babel">
+function App() {
+  return (
+    <DesignCanvas>
+      {/* Intro */}
+      <div style={{ padding: '10px 60px 40px', maxWidth: 1100 }}>
+        <div style={{ fontFamily: '"Instrument Serif", Georgia, serif',
+          fontSize: 72, lineHeight: 1, letterSpacing: -2, color: '#0F0E14' }}>
+          AK — Portfolio style <em style={{ color: '#4F46E5' }}>explorations.</em>
+        </div>
+        <div style={{ fontSize: 15, color: '#6B6878', marginTop: 18, maxWidth: 720, lineHeight: 1.55 }}>
+          Two contrasting style directions for Abanoub Khalil — Senior
+          WordPress &amp; Webflow Developer. Both lead with range
+          (WP + Webflow + performance + SEO), speak in a confident senior
+          tone, and share <strong style={{ color: '#0F0E14' }}>Indigo #4F46E5</strong> as the
+          signature accent. Scroll and drag to explore.
+        </div>
+        <div style={{ display: 'flex', gap: 28, marginTop: 28,
+          fontFamily: '"JetBrains Mono", monospace', fontSize: 11,
+          color: '#6B6878', letterSpacing: 0.5, textTransform: 'uppercase' }}>
+          <span>① Editorial · Light · Serif + Sans</span>
+          <span>② Technical · Dark · Sans + Mono</span>
+        </div>
+      </div>
+
+      {/* Direction A */}
+      <DCSection title="Direction A — Editorial" subtitle="Studio / refined. Light paper ground, Instrument Serif display, Inter body. The 'senior developer as craftsperson' angle.">
+        <DCArtboard label="A01 · Cover" width={1120} height={700}><A_Cover/></DCArtboard>
+        <DCArtboard label="A02 · Color system" width={1120} height={700}><A_Colors/></DCArtboard>
+        <DCArtboard label="A03 · Typography" width={1120} height={700}><A_Type/></DCArtboard>
+        <DCArtboard label="A04 · Components" width={1120} height={700}><A_Components/></DCArtboard>
+        <DCArtboard label="A05 · Home page" width={1280} height={1800}><A_Home/></DCArtboard>
+        <DCPostIt top={-40} left={480} rotate={-3} width={200}>
+          Editorial direction — whitespace + type carry the weight. Confident, quiet.
+        </DCPostIt>
+      </DCSection>
+
+      {/* Direction B */}
+      <DCSection title="Direction B — Technical" subtitle="Dark dashboard / terminal energy. Space Grotesk + JetBrains Mono. The 'performance engineer' angle — metrics, grid, code cues.">
+        <DCArtboard label="B01 · Cover" width={1120} height={700}><B_Cover/></DCArtboard>
+        <DCArtboard label="B02 · Color / tokens" width={1120} height={700}><B_Colors/></DCArtboard>
+        <DCArtboard label="B03 · Type scale" width={1120} height={700}><B_Type/></DCArtboard>
+        <DCArtboard label="B04 · Components" width={1120} height={700}><B_Components/></DCArtboard>
+        <DCArtboard label="B05 · Home page" width={1280} height={1800}><B_Home/></DCArtboard>
+        <DCPostIt top={-40} left={480} rotate={2} width={200}>
+          Technical direction — grid + mono + live metrics. Reads as engineering-first.
+        </DCPostIt>
+      </DCSection>
+
+      {/* Notes */}
+      <div style={{ padding: '0 60px 80px', maxWidth: 1100 }}>
+        <div style={{ fontFamily: '"Instrument Serif", Georgia, serif',
+          fontSize: 32, letterSpacing: -0.5, color: '#0F0E14', marginBottom: 12 }}>
+          How they differ
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32,
+          fontSize: 14, color: '#2A2834', lineHeight: 1.6 }}>
+          <div>
+            <strong>① Editorial</strong> reads as a studio portfolio. Serif
+            display does a lot of the emotional work; copy leans on craft
+            vocabulary ("selected work", "shipped and stays fast"). Best if
+            you want to position yourself as a senior maker whose taste is
+            part of the offering — good for design-agency clients and
+            founders.
+          </div>
+          <div>
+            <strong>② Technical</strong> reads as a spec sheet. Mono labels,
+            terminal prompts, live status dots, a real work <em>table</em> with
+            LCP numbers. Best if you want to lead with measurable outcomes —
+            good for CTOs, product leads, and in-house engineering hiring.
+          </div>
+        </div>
+        <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: 11,
+          color: '#6B6878', marginTop: 28, letterSpacing: 0.5 }}>
+          NEXT — pick one (or mix) and I'll build out the rest of the site:
+          work index, case study template, about, contact.
+        </div>
+      </div>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

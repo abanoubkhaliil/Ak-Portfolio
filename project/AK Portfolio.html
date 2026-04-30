@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AK — Portfolio Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,50..100,0..1;1,9..144,400..700,50..100,0..1&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #0B0B10; }
+  em { font-style: italic; }
+  * { box-sizing: border-box; }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.35); }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="direction-a-editorial.jsx"></script>
+<script type="text/babel" src="direction-b-technical.jsx"></script>
+<script type="text/babel" src="direction-a-pages.jsx"></script>
+<script type="text/babel" src="direction-b-pages.jsx"></script>
+<script type="text/babel" src="direction-c-monograph.jsx"></script>
+<script type="text/babel" src="direction-c-pages-1.jsx"></script>
+<script type="text/babel" src="direction-c-pages-2.jsx"></script>
+<script type="text/babel" src="direction-c-pages-3.jsx"></script>
+<script type="text/babel" src="direction-d-brutalist.jsx"></script>
+<script type="text/babel" src="direction-d-pages.jsx"></script>
+<script type="text/babel">
+const PAGE_MAP_A = {
+  home: A_Home, about: A_About, services: A_Services, work: A_Work,
+  blog: A_Blog, post: A_Post, contact: A_Contact,
+  ai: A_AI, uses: A_Uses, policy: A_Policy,
+};
+const PAGE_MAP_B = {
+  home: B_Home, about: B_About, services: B_Services, work: B_Work,
+  blog: B_Blog, post: B_Post, contact: B_Contact,
+  ai: B_AI, uses: B_Uses, policy: B_Policy,
+};
+const PAGE_MAP_C = {
+  home: C_Home, about: C_About, services: C_Services, work: C_Work,
+  blog: C_Blog, post: C_Post, contact: C_Contact,
+  ai: C_AI, uses: C_Uses, policy: C_Policy,
+};
+const PAGE_MAP_D = {
+  home: D_Home, about: D_About, services: D_Services, work: D_Work,
+  blog: D_Blog, post: D_Post, contact: D_Contact,
+  ai: D_AI, uses: D_Uses, policy: D_Policy,
+};
+
+function App() {
+  const [dir, setDir] = React.useState(() => localStorage.getItem('ak_dir') || 'A');
+  const [page, setPage] = React.useState(() => localStorage.getItem('ak_page') || 'home');
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => { localStorage.setItem('ak_dir', dir); }, [dir]);
+  React.useEffect(() => { localStorage.setItem('ak_page', page); window.scrollTo(0, 0); }, [page]);
+
+  const MAPS = { A: PAGE_MAP_A, B: PAGE_MAP_B, C: PAGE_MAP_C, D: PAGE_MAP_D };
+  const Page = (MAPS[dir] || PAGE_MAP_A)[page] || PAGE_MAP_A.home;
+  const isDark = dir === 'B';
+
+  return (
+    <div>
+      <Page onNav={setPage} />
+
+      {/* Floating control dock */}
+      <div style={{ position: 'fixed', bottom: 20, left: '50%',
+        transform: 'translateX(-50%)', zIndex: 100,
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+
+        {/* page picker (collapses) */}
+        {open && (
+          <div style={{
+            background: isDark ? '#111119' : '#0F0E14', color: '#fff',
+            border: `1px solid ${isDark ? '#26262F' : '#2A2834'}`,
+            padding: 8, borderRadius: 10,
+            display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 4,
+            fontFamily: '"JetBrains Mono", monospace', fontSize: 11,
+            boxShadow: '0 16px 40px rgba(0,0,0,0.4)' }}>
+            {PAGES.map(p => (
+              <span key={p.id} onClick={() => { setPage(p.id); setOpen(false); }} style={{
+                padding: '10px 14px', cursor: 'pointer',
+                background: page === p.id ? '#4F46E5' : 'transparent',
+                color: page === p.id ? '#fff' : '#B4B4C2',
+                borderRadius: 6, textAlign: 'center',
+                textTransform: 'lowercase', letterSpacing: 0.5 }}>
+                {p.label.toLowerCase()}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* dock */}
+        <div style={{
+          background: isDark ? '#111119' : '#0F0E14', color: '#fff',
+          border: `1px solid ${isDark ? '#26262F' : '#2A2834'}`,
+          padding: '8px 8px 8px 14px', borderRadius: 999,
+          display: 'flex', alignItems: 'center', gap: 14,
+          fontFamily: '"JetBrains Mono", monospace', fontSize: 11,
+          boxShadow: '0 16px 40px rgba(0,0,0,0.4)' }}>
+          <span style={{ color: '#6B6B80', letterSpacing: 1, textTransform: 'uppercase' }}>
+            AK · {page}
+          </span>
+          {/* page toggle */}
+          <button onClick={() => setOpen(o => !o)} style={{
+            padding: '8px 14px', background: 'transparent', border: '1px solid #26262F',
+            color: '#fff', cursor: 'pointer', borderRadius: 999,
+            fontFamily: 'inherit', fontSize: 11, letterSpacing: 0.5 }}>
+            {open ? '× close' : '↕ pages'}
+          </button>
+          {/* direction toggle */}
+          <div style={{ display: 'flex', background: '#0B0B10',
+            borderRadius: 999, padding: 3, border: '1px solid #26262F' }}>
+            {[['A','A · editorial','#4F46E5'],['B','B · technical','#4F46E5'],['C','C · monograph','#E14328'],['D','D · brutalist','#FFD400']].map(([d, label, c]) => (
+              <span key={d} onClick={() => setDir(d)} style={{
+                padding: '6px 12px', borderRadius: 999, cursor: 'pointer',
+                background: dir === d ? c : 'transparent',
+                color: dir === d ? (d === 'D' ? '#111' : '#fff') : '#B4B4C2',
+                fontWeight: 600, letterSpacing: 0.5, fontSize: 10 }}>
+                {label}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

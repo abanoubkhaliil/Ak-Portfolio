@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AK — Portfolio (Print)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2a2a; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  em { font-style: italic; }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.35); }
+
+  /* Each "sheet" is a fixed A-ish landscape page that holds one mounted page */
+  .sheet {
+    width: 1280px;
+    height: 1810px; /* tall enough to fit a home/long page without scroll */
+    margin: 24px auto;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+
+  .sheet-label {
+    position: absolute; top: 10px; right: 14px; z-index: 5;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: rgba(255,255,255,0.55); mix-blend-mode: difference;
+    pointer-events: none;
+  }
+
+  /* Print */
+  @page { size: 1280px 1810px; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet {
+      margin: 0;
+      box-shadow: none;
+      width: 1280px;
+      height: 1810px;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet-label { display: none; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="direction-a-editorial.jsx"></script>
+<script type="text/babel" src="direction-b-technical.jsx"></script>
+<script type="text/babel" src="direction-a-pages.jsx"></script>
+<script type="text/babel" src="direction-b-pages.jsx"></script>
+<script type="text/babel">
+const PAGE_MAP_A = {
+  home: A_Home, about: A_About, services: A_Services, work: A_Work,
+  blog: A_Blog, post: A_Post, contact: A_Contact,
+  ai: A_AI, uses: A_Uses, policy: A_Policy,
+};
+const PAGE_MAP_B = {
+  home: B_Home, about: B_About, services: B_Services, work: B_Work,
+  blog: B_Blog, post: B_Post, contact: B_Contact,
+  ai: B_AI, uses: B_Uses, policy: B_Policy,
+};
+
+// Interleave: A pages first, then B pages — each on its own sheet.
+const noop = () => {};
+
+function Sheet({ dir, pageId, Page }) {
+  return (
+    <div className="sheet">
+      <div className="sheet-label">{dir} · {pageId}</div>
+      <Page onNav={noop} />
+    </div>
+  );
+}
+
+function PrintApp() {
+  const sheets = [];
+  PAGES.forEach(p => {
+    if (PAGE_MAP_A[p.id]) sheets.push({ dir: 'A', id: p.id, C: PAGE_MAP_A[p.id] });
+  });
+  PAGES.forEach(p => {
+    if (PAGE_MAP_B[p.id]) sheets.push({ dir: 'B', id: p.id, C: PAGE_MAP_B[p.id] });
+  });
+  return (
+    <div>
+      {sheets.map((s, i) => (
+        <Sheet key={i} dir={s.dir} pageId={s.id} Page={s.C} />
+      ))}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<PrintApp/>);
+
+// Auto-print after fonts + render
+(async () => {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  await new Promise(r => setTimeout(r, 1200));
+  window.print();
+})();
+</script>
+</body>
+</html>

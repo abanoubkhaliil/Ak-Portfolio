@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>AK · Direction B — Technical · Style Guide (Print)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; padding:0; background:#2a2a32; }
+  * { box-sizing:border-box; }
+  body { font-family:"Space Grotesk","Inter",system-ui,sans-serif; color:#F2F2F7; }
+
+  /* On-screen gallery */
+  .print-page {
+    margin: 24px auto;
+    background:#0B0B10;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    overflow:hidden;
+  }
+  .page-a { width: 1120px; height: 700px; }
+  .page-b { width: 1280px; height: 1800px; }
+
+  /* Print layout — each page its own @page size */
+  @media print {
+    html, body {
+      background:#0B0B10 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .print-page {
+      margin: 0 !important;
+      box-shadow: none !important;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .print-page:last-child { break-after: auto; page-break-after: auto; }
+
+    /* Force each page size separately */
+    .page-a { page: landscape-sg; }
+    .page-b { page: tall-home; }
+
+    @page landscape-sg { size: 1120px 700px; margin: 0; }
+    @page tall-home    { size: 1280px 1800px; margin: 0; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="direction-b-technical.jsx"></script>
+<script type="text/babel">
+// ── Print-specific Type page — tuned so all rows fit within 1120×700 ──
+const BP = {
+  bg: '#0B0B10', bg2: '#111119', ink: '#F2F2F7', ink2: '#B4B4C2',
+  mute: '#6B6B80', line: '#26262F', accent: '#4F46E5',
+  sans: '"Space Grotesk", "Inter", system-ui, sans-serif',
+  mono: '"JetBrains Mono", ui-monospace, Menlo, monospace',
+};
+function BP_Row({ mono, children }) {
+  return (
+    <div style={{ padding: '14px 0', borderTop: `1px solid ${BP.line}`,
+      display: 'grid', gridTemplateColumns: '150px 1fr', gap: 16, alignItems: 'center' }}>
+      <div style={{ fontFamily: BP.mono, fontSize: 10, color: BP.mute,
+        letterSpacing: 0.5 }}>{mono}</div>
+      <div>{children}</div>
+    </div>
+  );
+}
+function B_Type_Print() {
+  return (
+    <div style={{ width: 1120, height: 700, background: BP.bg, color: BP.ink,
+      fontFamily: BP.sans, padding: '44px 60px', overflow: 'hidden' }}>
+      <div>
+        <div style={{ fontFamily: BP.mono, fontSize: 11, color: BP.accent }}>
+          [03]  type / scale
+        </div>
+        <div style={{ fontSize: 48, fontWeight: 600, letterSpacing: -1.2,
+          marginTop: 10, lineHeight: 1 }}>Type / scale</div>
+        <div style={{ fontSize: 13, color: BP.ink2, marginTop: 10, maxWidth: 560 }}>
+          Space Grotesk for display &amp; UI. JetBrains Mono for labels, code and metrics.
+        </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 36, marginTop: 28 }}>
+        <div>
+          <BP_Row mono="display.xl / 72">
+            <span style={{ fontSize: 64, fontWeight: 700, letterSpacing: -2.6, lineHeight: 0.95, whiteSpace: 'nowrap' }}>
+              Sites <span style={{ color: BP.accent }}>that</span> ship.
+            </span>
+          </BP_Row>
+          <BP_Row mono="display.lg / 52">
+            <span style={{ fontSize: 44, fontWeight: 600, letterSpacing: -1.4, lineHeight: 1, whiteSpace: 'nowrap' }}>
+              5+ years. 20+ brands.
+            </span>
+          </BP_Row>
+          <BP_Row mono="h2 / 28 · 500">
+            <span style={{ fontSize: 24, fontWeight: 500, letterSpacing: -0.3 }}>
+              Senior WordPress &amp; Webflow developer
+            </span>
+          </BP_Row>
+          <BP_Row mono="kpi / 56 · 600">
+            <span style={{ fontSize: 48, fontWeight: 600, letterSpacing: -1.2 }}>
+              99.9<span style={{ color: BP.accent }}>%</span>
+            </span>
+          </BP_Row>
+        </div>
+        <div>
+          <BP_Row mono="body / 14 · 1.55">
+            <p style={{ fontSize: 13, color: BP.ink2, margin: 0, lineHeight: 1.55 }}>
+              Ships production WordPress and Webflow sites. Writes custom
+              PHP, builds ACF architectures, tunes Core Web Vitals, and
+              runs SEMrush audits on multi-brand platforms.
+            </p>
+          </BP_Row>
+          <BP_Row mono="mono.md / 12 · tracked">
+            <span style={{ fontFamily: BP.mono, fontSize: 12, color: BP.accent }}>
+              [01]&nbsp; ./work/invitro-capital.wp
+            </span>
+          </BP_Row>
+          <BP_Row mono="mono.sm / 10 · UPPER">
+            <span style={{ fontFamily: BP.mono, fontSize: 10, letterSpacing: 1.5,
+              color: BP.mute, textTransform: 'uppercase' }}>
+              STATUS · SHIPPED · 2025-Q1
+            </span>
+          </BP_Row>
+          <BP_Row mono="caption / 11">
+            <span style={{ fontSize: 11, color: BP.mute }}>
+              v1.0.26 · last build 2026-04-20
+            </span>
+          </BP_Row>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Page({ kind, children }) {
+  return <div className={`print-page ${kind === 'home' ? 'page-b' : 'page-a'}`}>{children}</div>;
+}
+
+function App() {
+  return (
+    <>
+      <Page kind="cover"><B_Cover/></Page>
+      <Page kind="colors"><B_Colors/></Page>
+      <Page kind="type"><B_Type_Print/></Page>
+      <Page kind="components"><B_Components/></Page>
+      <Page kind="home"><B_Home/></Page>
+    </>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
